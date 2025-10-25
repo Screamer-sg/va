@@ -1,32 +1,50 @@
-# Голосовий асистент з підтримкою Gemini та офісних документів
+# Raisecom Configurator v6.2
 
-## Основний функціонал:
-- Голосове введення команд та озвучення результату
-- Робота з текстовими (ODT) та табличними (XLSX) файлами
-- Форматування тексту голосом
-- Керування гучністю, Wi-Fi, Bluetooth (Linux)
-- Пошук, переклад, питання до Google Gemini (включно з multimodal)
-- Інтуїтивний парсинг голосових команд
+This repository provides a web-based toolkit for building configuration files for Raisecom switches without connecting to the hardware. The solution is split into a FastAPI backend for configuration logic and a React + TailwindCSS frontend for the interactive designer UI.
 
-## Основні файли:
-- `assistant_core.py` — Головна логіка парсингу і викликів
-- `system_tools.py` — Керування системою (гучність, Wi-Fi, Bluetooth, сон)
-- `office_tools.py` — Робота з ODT-документами
-- `excel_tools.py` — Робота з Excel-файлами
-- `file_tools.py` — Пошук файлів у теках
-- `gemini_tools.py` — Підтримка Google Gemini API (текст, інтернет, переклад, multimodal)
-- `speech_tools.py` — Голосове введення та озвучення
+## Features
 
-## Налаштування:
-1. Встановіть Python-бібліотеки:  
-   `pip install odfpy openpyxl requests speechrecognition pyttsx3`
-2. Зареєструйте [API-ключ Gemini](https://aistudio.google.com/app/apikey) і вставте його в `gemini_tools.py`.
-3. Для голосу на українській у pyttsx3 треба мати відповідний голос у системі (можливо, обрати вручну).
-4. Для роботи з ODT — встановіть LibreOffice (для сумісності).
+* Generate CLI scripts and JSON configuration files for supported Raisecom models.
+* Real-time preview of generated commands with smart validation warnings.
+* Convert configurations between models while preserving logical intent.
+* Export profiles to JSON and download CLI/CFG artifacts locally.
+* Docker Compose setup for running the full stack locally.
 
-## Приклади команд:
-- “Додай у документ Звіт текст: Підсумки за тиждень жирний курсив”
-- “Знайди в інтернеті: історія Києва”
-- “Переклади на англійську: Добрий день!”
-- “Зроби гучніше”
-- “Додай рядок до Excel: 2023, Кошти, 1200”
+## Getting Started
+
+### Prerequisites
+
+* Docker and Docker Compose
+
+### Local Development
+
+```bash
+docker compose up --build
+```
+
+The backend will be available on <http://localhost:8000> and the frontend on <http://localhost:5173>.
+
+### Running Backend Tests
+
+Install dependencies and execute pytest:
+
+```bash
+pip install -r backend/requirements.txt
+pytest tests/test_backend_services.py
+```
+
+## Project Structure
+
+```
+backend/      # FastAPI service
+frontend/     # React + Tailwind interface
+docker-compose.yml
+```
+
+## Environment Variables
+
+* `VITE_API_BASE_URL` (frontend) – URL for the backend API (defaults to `http://localhost:8000`).
+
+## License
+
+This project is distributed under the MIT License.

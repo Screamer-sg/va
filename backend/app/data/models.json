@@ -1,0 +1,22 @@
+{
+  "models": [
+    {
+      "name": "RC-S2900-24GT2SFP",
+      "ports": {
+        "prefix": "GE1/0",
+        "start": 1,
+        "end": 24
+      },
+      "description": "Raisecom 24-port Gigabit switch with 2 SFP uplinks"
+    },
+    {
+      "name": "RC-S2110-8GT",
+      "ports": {
+        "prefix": "GE1/0",
+        "start": 1,
+        "end": 8
+      },
+      "description": "Raisecom compact 8-port switch"
+    }
+  ]
+}
